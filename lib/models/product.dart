@@ -22,6 +22,7 @@ class Product {
     required this.icon,
     required this.finishes,
     required this.specs,
+    this.imageAsset,
   });
 
   final String id;
@@ -32,6 +33,7 @@ class Product {
   final IconData icon;
   final List<String> finishes;
   final List<String> specs;
+  final String? imageAsset;
 }
 
 const categories = <FittingCategory>[
@@ -77,6 +79,7 @@ const products = <Product>[
     icon: Icons.water_drop_outlined,
     finishes: ['Chrome', 'Matte black', 'Brushed gold'],
     specs: ['Single lever', 'Ceramic cartridge', 'Deck mounted'],
+    imageAsset: 'assets/images/faucet.jpg',
   ),
   Product(
     id: 'wall-mixer',
@@ -87,6 +90,7 @@ const products = <Product>[
     icon: Icons.water_drop_outlined,
     finishes: ['Chrome', 'Matte black'],
     specs: ['Wall mounted', 'Quarter turn', 'Long spout'],
+    imageAsset: 'assets/images/faucet.jpg',
   ),
   Product(
     id: 'sink-cock',
@@ -97,6 +101,7 @@ const products = <Product>[
     icon: Icons.water_drop_outlined,
     finishes: ['Chrome', 'White'],
     specs: ['Swan neck', 'Foam flow', 'Table mounted'],
+    imageAsset: 'assets/images/faucet.jpg',
   ),
   Product(
     id: 'rain-10',

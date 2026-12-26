@@ -35,7 +35,11 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  ProductVisual(icon: product.icon, finish: _finish),
+                  ProductVisual(
+                    icon: product.icon,
+                    finish: _finish,
+                    imageAsset: product.imageAsset,
+                  ),
                   const SizedBox(height: 20),
                   Text(
                     product.name,

@@ -8,11 +8,13 @@ class ProductVisual extends StatelessWidget {
     super.key,
     required this.icon,
     required this.finish,
+    this.imageAsset,
     this.compact = false,
   });
 
   final IconData icon;
   final String finish;
+  final String? imageAsset;
   final bool compact;
 
   @override
@@ -27,47 +29,58 @@ class ProductVisual extends StatelessWidget {
           colors: [AppColors.deep, AppColors.ink],
         ),
       ),
-      child: Stack(
-        children: [
-          Positioned(
-            right: -20,
-            top: -24,
-            child: Container(
-              width: compact ? 90 : 140,
-              height: compact ? 90 : 140,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: AppColors.brass.withValues(alpha: 0.22),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(compact ? 18 : 28),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            if (imageAsset != null)
+              Image.asset(
+                imageAsset!,
+                fit: BoxFit.cover,
+              )
+            else ...[
+              Positioned(
+                right: -20,
+                top: -24,
+                child: Container(
+                  width: compact ? 90 : 140,
+                  height: compact ? 90 : 140,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: AppColors.brass.withValues(alpha: 0.22),
+                  ),
+                ),
               ),
-            ),
-          ),
-          Center(
-            child: Icon(
-              icon,
-              size: compact ? 40 : 72,
-              color: AppColors.brassSoft,
-            ),
-          ),
-          Positioned(
-            left: 12,
-            bottom: 12,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-              decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(20),
+              Center(
+                child: Icon(
+                  icon,
+                  size: compact ? 40 : 72,
+                  color: AppColors.brassSoft,
+                ),
               ),
-              child: Text(
-                finish,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 11,
-                  fontWeight: FontWeight.w600,
+            ],
+            Positioned(
+              left: 12,
+              bottom: 12,
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                decoration: BoxDecoration(
+                  color: Colors.black.withValues(alpha: 0.42),
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Text(
+                  finish,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -95,6 +108,7 @@ class ProductCard extends StatelessWidget {
               ProductVisual(
                 icon: product.icon,
                 finish: product.finishes.first,
+                imageAsset: product.imageAsset,
                 compact: true,
               ),
               const SizedBox(height: 12),
