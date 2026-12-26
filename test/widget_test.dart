@@ -12,8 +12,9 @@ void main() {
 
     await tester.pumpWidget(const AaskaApp());
 
-    expect(find.text('Enter showroom'), findsOneWidget);
-    await tester.tap(find.text('Enter showroom'));
+    expect(find.byType(Image), findsOneWidget);
+    expect(find.byType(LinearProgressIndicator), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 1700));
     await tester.pumpAndSettle();
 
     expect(find.text('Featured fittings'), findsOneWidget);
